@@ -1,0 +1,188 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(to right, #020617, #0f172a);
+        color: white;
+    }
+
+    .card-dark {
+        background: #111827;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        animation: fadeIn 0.6s ease;
+    }
+
+    .profile-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #ff4b2b;
+    }
+
+    .form-control {
+        background: #1f2937;
+        border: none;
+        color: white;
+    }
+
+    .btn-custom {
+        background: #ff4b2b;
+        border: none;
+    }
+
+    .btn-custom:hover {
+        background: #ff1e00;
+    }
+
+    .list-group-item {
+        background: #1f2937;
+        color: white;
+        border: none;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform:translateY(20px);}
+        to {opacity:1; transform:translateY(0);}
+    }
+</style>
+
+<div class="container py-4">
+
+    <div class="row">
+
+        <!-- LEFT: PROFILE -->
+        <div class="col-md-4">
+
+            <div class="card-dark text-center">
+
+                <!-- Profile Image -->
+                <img src="{% if profile.profile_picture %}{{ profile.profile_picture.url }}{% else %}/static/default.jpg{% endif %}"
+                     class="profile-img mb-3">
+
+                <h4>{{ request.user.username }}</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Favorite Genre</label>
+                        <input class="form-control" name="favorite_genre"
+                               value="{{ profile.favorite_genre }}" placeholder="e.g. Sci-Fi">
+                    </div>
+
+                    <div class="mb-3">
+                        <input class="form-control" type="file" name="profile_picture">
+                    </div>
+
+                    <button class="btn btn-custom w-100">Update Profile</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT: ANALYTICS -->
+        <div class="col-md-8">
+
+            <!-- Stats -->
+            <div class="card-dark">
+                <h4>📊 Your Activity</h4>
+
+                <div class="row text-center mt-3">
+
+                    <div class="col">
+                        <h5>{{ analytics.total_views }}</h5>
+                        <small>Views</small>
+                    </div>
+
+                    <div class="col">
+                        <h5>{{ analytics.total_ratings }}</h5>
+                        <small>Ratings</small>
+                    </div>
+
+                    <div class="col">
+                        <h5>{{ analytics.total_reviews }}</h5>
+                        <small>Reviews</small>
+                    </div>
+
+                </div>
+
+                <p class="mt-3 text-muted">
+                    {% if analytics.last_interaction %}
+                        Last: {{ analytics.last_interaction.movie_name }}
+                    {% else %}
+                        No activity yet
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- History -->
+            <div class="card-dark">
+                <h4>🎬 Browsing History</h4>
+
+                <ul class="list-group">
+                    {% for item in history %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>{{ item.movie_name }}</span>
+                        <small>{{ item.viewed_at }}</small>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">No history yet</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Ratings -->
+            <div class="card-dark">
+                <h4>⭐ Your Ratings</h4>
+
+                <ul class="list-group">
+                    {% for item in ratings %}
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>{{ item.movie_name }}</span>
+                        <small>⭐ {{ item.rating }}/5</small>
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item">No ratings yet</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Reviews -->
+            <div class="card-dark">
+                <h4>💬 Your Reviews</h4>
+
+                {% for item in reviews %}
+                <div class="mb-3 p-2" style="background:#1f2937; border-radius:10px;">
+                    <strong>{{ item.movie_name }}</strong><br>
+
+                    <small class="
+                        {% if item.sentiment_label == 'positive' %}text-success
+                        {% elif item.sentiment_label == 'negative' %}text-danger
+                        {% else %}text-warning
+                        {% endif %}
+                    ">
+                        {{ item.sentiment_label|title }} ({{ item.sentiment_score }})
+                    </small>
+
+                    <p class="mt-1">{{ item.review_text }}</p>
+                </div>
+                {% empty %}
+                <p>No reviews yet</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

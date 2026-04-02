@@ -1,0 +1,77 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<div class="container py-5">
+
+  <!-- Heading -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold text-danger">Contact Us 📩</h1>
+    <p class="text-light">We’d love to hear from you</p>
+  </div>
+
+  <div class="row">
+
+    <!-- Contact Form -->
+    <div class="col-md-6 mb-4">
+      <div class="card p-4 shadow">
+
+        <h4 class="mb-3"><i class="fa-solid fa-paper-plane"></i> Send a Message</h4>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">
+              <i class="fa-solid fa-user"></i> Name
+            </label>
+            <input type="text" class="form-control" placeholder="Enter your name" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">
+              <i class="fa-solid fa-envelope"></i> Email
+            </label>
+            <input type="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">
+              <i class="fa-solid fa-comment"></i> Message
+            </label>
+            <textarea class="form-control" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-danger w-100">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="col-md-6 mb-4">
+      <div class="card p-4 shadow">
+
+        <h4 class="mb-3"><i class="fa-solid fa-address-book"></i> Get in Touch</h4>
+
+        <p><i class="fa-solid fa-envelope text-danger"></i> support@watchgen.com</p>
+        <p><i class="fa-solid fa-phone text-danger"></i> +91 9876543210</p>
+        <p><i class="fa-solid fa-location-dot text-danger"></i> India</p>
+
+        <hr>
+
+        <p>
+          If you have any questions, feedback, or suggestions, feel free to reach out.
+          We are always here to help and improve your experience with WatchGen.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

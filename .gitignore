@@ -1,0 +1,5 @@
+similarity.pkl
+movie_list.pkl
+.env
+__pycache__/
+db.sqlite3

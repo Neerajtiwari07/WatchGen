@@ -1,0 +1,53 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="p-5 mb-4 rounded-4 text-white" style="
+  background: linear-gradient(to right, #0f172a, #1e293b);
+">
+  <div class="container py-4">
+
+    <h1 class="display-5 fw-bold text-danger">🎬 WatchGen</h1>
+
+    <p class="fs-5 text-light">
+      Discover movies using AI-powered recommendations 🎯
+      Ratings-based + Collaborative filtering in one place.
+    </p>
+
+    <a class="btn btn-danger btn-lg mt-3" href="{% url 'choosemovie' %}">
+      🚀 Explore Movies
+    </a>
+
+  </div>
+</div>
+
+<!-- Search Section -->
+
+
+<!-- Feature Section -->
+<div class="row text-center">
+
+  <div class="col-md-4 mb-4">
+    <div class="card p-4">
+      <h4>⭐ Ratings Based</h4>
+      <p>Top rated movies curated just for you.</p>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-4">
+    <div class="card p-4">
+      <h4>🤝 Collaborative</h4>
+      <p>Recommendations based on similar users.</p>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-4">
+    <div class="card p-4">
+      <h4>⚡ Fast & Smart</h4>
+      <p>Get instant suggestions with AI.</p>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

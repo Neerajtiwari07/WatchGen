@@ -1,0 +1,108 @@
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #020617;">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold text-danger" href="{% url 'home' %}">
+      🎬 WatchGen
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Left Links -->
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="{% url 'home' %}">🏠 Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'about' %}">ℹ️ About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'contact' %}">📞 Contact</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'choosemovie' %}">🎬 Movies</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'trending_movies' %}">🔥 Trending</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'sentiment_analysis' %}">💬 Sentiment</a>
+        </li>
+
+      </ul>
+
+      <!-- Search -->
+      <form class="d-flex me-3" role="search" action="/choosemovie/" method="GET">
+        <input class="form-control me-2"
+               type="search"
+               name="movie"
+               placeholder="Search movies..."
+               style="border-radius: 20px;">
+        <button class="btn btn-danger" type="submit">Search</button>
+      </form>
+
+      <!-- Auth -->
+      <ul class="navbar-nav">
+
+        {% if user.is_authenticated %}
+
+        <li class="nav-item dropdown">
+
+          <a class="nav-link dropdown-toggle"
+             href="#"
+             data-bs-toggle="dropdown">
+
+            👤 {{ user.username }}
+
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+
+            <li>
+              <a class="dropdown-item" href="{% url 'profile' %}">
+                Profile
+              </a>
+            </li>
+
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
+              <a class="dropdown-item text-danger" href="{% url 'logout' %}">
+                Logout
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        {% else %}
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'login' %}">🔑 Login</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'signup' %}">📝 Signup</a>
+        </li>
+
+        {% endif %}
+
+      </ul>
+
+    </div>
+  </div>
+</nav>

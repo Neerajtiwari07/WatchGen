@@ -1,0 +1,121 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<style>
+    body {
+        background: #020617;
+        color: white;
+    }
+
+    .card-dark {
+        background: #111827;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .badge-pos { background: #22c55e; }
+    .badge-neu { background: #eab308; }
+    .badge-neg { background: #ef4444; }
+
+    .review-box {
+        background: #1f2937;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform:translateY(20px);}
+        to {opacity:1; transform:translateY(0);}
+    }
+</style>
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="mb-4">
+        <h2 class="text-danger">💬 Sentiment Analysis</h2>
+        <p class="text-light">Report Date: {{ report_date }}</p>
+    </div>
+
+    <div class="row">
+
+        <!-- Sentiment Table -->
+        <div class="col-lg-8">
+            <div class="card-dark">
+                <h4>📊 Movie Sentiment Scores</h4>
+
+                <table class="table table-dark table-hover mt-3">
+                    <thead>
+                        <tr>
+                            <th>Movie</th>
+                            <th>Score</th>
+                            <th>Reviews</th>
+                            <th>👍</th>
+                            <th>😐</th>
+                            <th>👎</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in movie_sentiments %}
+                        <tr>
+                            <td>{{ item.movie_name }}</td>
+                            <td>{{ item.avg_sentiment_score|floatformat:3 }}</td>
+                            <td>{{ item.review_count }}</td>
+                            <td><span class="badge badge-pos">{{ item.positive_count }}</span></td>
+                            <td><span class="badge badge-neu">{{ item.neutral_count }}</span></td>
+                            <td><span class="badge badge-neg">{{ item.negative_count }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6">No data available</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="col-lg-4">
+            <div class="card-dark">
+                <h4>📝 Recent Reviews</h4>
+
+                {% for review in recent_reviews %}
+                <div class="review-box">
+
+                    <strong>{{ review.movie_name }}</strong><br>
+
+                    <small class="text-muted">
+                        {{ review.user.username }} |
+                        <span class="
+                            {% if review.sentiment_label == 'positive' %}text-success
+                            {% elif review.sentiment_label == 'negative' %}text-danger
+                            {% else %}text-warning
+                            {% endif %}
+                        ">
+                            {{ review.sentiment_label|title }}
+                        </span>
+                        ({{ review.sentiment_score }})
+                    </small>
+
+                    <p class="mt-2">
+                        {{ review.review_text|truncatechars:100 }}
+                    </p>
+
+                </div>
+                {% empty %}
+                <p>No reviews yet.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
