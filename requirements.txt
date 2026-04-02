@@ -1,0 +1,6 @@
+Django
+gunicorn
+requests
+python-dotenv
+pandas
+numpy
